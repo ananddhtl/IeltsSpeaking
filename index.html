@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Speaking Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --gold: #c9a84c;
+    --gold-light: #f0cc7a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --text: #e8eaf0;
+    --text-muted: #8892a4;
+    --green: #34d399;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --glow: 0 0 30px rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(96,165,250,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 2.5rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    background: var(--gold-dim);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  h1 span { color: var(--gold); }
+
+  .subtitle {
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 300;
+  }
+
+  /* Score band */
+  .band-row {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .band-chip {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    background: var(--surface2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  /* Part selector */
+  .part-selector {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    background: var(--surface);
+    padding: 0.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .part-btn {
+    flex: 1;
+    padding: 0.6rem;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .part-btn.active {
+    background: var(--gold-dim);
+    color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .q-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .q-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    line-height: 1.55;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .part-hint {
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 0.75rem 1rem;
+    background: var(--surface2);
+    border-radius: 8px;
+    border-left: 2px solid var(--gold-dim);
+    line-height: 1.6;
+  }
+
+  /* Timer */
+  .timer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .timer {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+  }
+
+  .timer.warning { color: var(--red); animation: pulse 1s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-record {
+    background: var(--gold);
+    color: #0a0e1a;
+    flex: 1;
+    justify-content: center;
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  .btn-record:hover:not(:disabled) { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-record.recording { background: var(--red); color: white; animation: recordPulse 1.5s infinite; }
+
+  @keyframes recordPulse {
+    0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,0.4)}
+    50%{box-shadow:0 0 0 12px rgba(248,113,113,0)}
+  }
+
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover:not(:disabled) { background: var(--border); }
+
+  .btn-evaluate {
+    background: linear-gradient(135deg, #1a3a5c, #1e2d45);
+    color: var(--blue);
+    border: 1px solid rgba(96,165,250,0.3);
+  }
+
+  .btn-evaluate:hover:not(:disabled) { background: linear-gradient(135deg, #1e4570, #1a3a5c); }
+
+  /* Transcript */
+  .transcript-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    min-height: 80px;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--text);
+    position: relative;
+  }
+
+  .transcript-box .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Waveform */
+  .waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 40px;
+    margin: 1rem 0;
+  }
+
+  .bar {
+    width: 3px;
+    background: var(--gold);
+    border-radius: 3px;
+    animation: wave 1.2s ease-in-out infinite;
+    opacity: 0.6;
+  }
+
+  .bar:nth-child(1){height:8px;animation-delay:0s}
+  .bar:nth-child(2){height:16px;animation-delay:0.1s}
+  .bar:nth-child(3){height:24px;animation-delay:0.2s}
+  .bar:nth-child(4){height:32px;animation-delay:0.3s}
+  .bar:nth-child(5){height:40px;animation-delay:0.4s}
+  .bar:nth-child(6){height:32px;animation-delay:0.3s}
+  .bar:nth-child(7){height:24px;animation-delay:0.2s}
+  .bar:nth-child(8){height:16px;animation-delay:0.1s}
+  .bar:nth-child(9){height:8px;animation-delay:0s}
+
+  @keyframes wave {
+    0%,100%{transform:scaleY(0.3)} 50%{transform:scaleY(1)}
+  }
+
+  .waveform.hidden { display: none; }
+
+  /* Evaluation */
+  .evaluation-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 1.5rem;
+    display: none;
+  }
+
+  .evaluation-card.visible { display: block; animation: slideIn 0.4s ease; }
+
+  @keyframes slideIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .eval-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Score grid */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media(min-width:600px){ .score-grid{grid-template-columns:repeat(4,1fr)} }
+
+  .score-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .score-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .score-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .score-value.high { color: var(--green); }
+  .score-value.mid { color: var(--gold-light); }
+  .score-value.low { color: var(--red); }
+
+  .overall-score {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .overall-score .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 0.4rem; }
+  .overall-score .value { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: var(--gold-light); line-height: 1; }
+  .overall-score .band { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+  .eval-section {
+    margin-bottom: 1.25rem;
+  }
+
+  .eval-section h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .eval-section p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .suggestion-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .suggestion-list li {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text);
+    padding: 0.6rem 0.75rem;
+    background: var(--surface2);
+    border-radius: 8px;
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+  }
+
+  /* Status */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface2);
+    border-radius: 8px;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .dot.green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.red { background: var(--red); animation: pulse 1s infinite; }
+  .dot.gold { background: var(--gold); animation: pulse 1s infinite; }
+
+  .loading-spinner {
+    width: 16px; height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin { to{transform:rotate(360deg)} }
+
+  /* Next question */
+  .next-btn {
+    width: 100%;
+    margin-top: 1rem;
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.85rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .next-btn:hover { background: var(--border); }
+
+  /* Progress */
+  .progress-row {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-dot {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+
+  .progress-dot.done { background: var(--gold); }
+  .progress-dot.current { background: var(--gold-light); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge">✦ AI Examiner</div>
+    <h1>IELTS <span>Speaking</span><br>Practice</h1>
+    <p class="subtitle">Powered by NVIDIA AI · Real-time evaluation & feedback</p>
+    <div class="band-row">
+      <span class="band-chip">Part 1 · Introduction</span>
+      <span class="band-chip">Part 2 · Cue Card</span>
+      <span class="band-chip">Part 3 · Discussion</span>
+    </div>
+  </header>
+
+  <!-- Part Selector -->
+  <div class="part-selector">
+    <button class="part-btn active" onclick="selectPart(1)">Part 1</button>
+    <button class="part-btn" onclick="selectPart(2)">Part 2</button>
+    <button class="part-btn" onclick="selectPart(3)">Part 3</button>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-row" id="progressRow"></div>
+
+  <!-- Question Card -->
+  <div class="question-card">
+    <div class="q-label" id="qLabel">Question 1 of 5</div>
+    <div class="question-text" id="questionText">Loading question...</div>
+    <div class="part-hint" id="partHint"></div>
+  </div>
+
+  <!-- Timer + Controls -->
+  <div class="timer-row">
+    <div class="timer" id="timer">0:00</div>
+    <span style="font-size:0.8rem;color:var(--text-muted)" id="timeLimit"></span>
+  </div>
+
+  <div class="waveform hidden" id="waveform">
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-record" id="recordBtn" onclick="toggleRecording()">
+      <span id="recordIcon">🎙️</span>
+      <span id="recordLabel">Start Speaking</span>
+    </button>
+    <button class="btn btn-secondary" onclick="skipQuestion()">Skip ›</button>
+  </div>
+
+  <!-- Status -->
+  <div class="status-bar" id="statusBar">
+    <div class="dot green" id="statusDot"></div>
+    <span id="statusText">Ready — click Start Speaking when you're ready</span>
+  </div>
+
+  <!-- Transcript -->
+  <div class="transcript-box" id="transcriptBox">
+    <div class="label">Your Response</div>
+    <div id="transcriptText" style="color:var(--text-muted);font-style:italic">Your transcribed speech will appear here...</div>
+  </div>
+
+  <!-- Evaluate Button -->
+  <button class="btn btn-evaluate" id="evalBtn" style="width:100%;margin-top:1rem;justify-content:center;font-size:0.95rem;padding:0.85rem;" onclick="evaluateResponse()" disabled>
+    ✦ Evaluate My Response
+  </button>
+
+  <!-- Evaluation Result -->
+  <div class="evaluation-card" id="evalCard">
+    <div class="eval-header">✦ Examiner Feedback</div>
+
+    <div class="overall-score">
+      <div class="label">Overall Band Score</div>
+      <div class="value" id="overallScore">—</div>
+      <div class="band" id="bandDesc">—</div>
+    </div>
+
+    <div class="score-grid">
+      <div class="score-item">
+        <div class="score-label">Fluency</div>
+        <div class="score-value" id="fluencyScore">—</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Vocabulary</div>
+        <div class="score-value" id="vocabScore">—</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Grammar</div>
+        <div class="score-value" id="grammarScore">—</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Pronunciation</div>
+        <div class="score-value" id="pronScore">—</div>
+      </div>
+    </div>
+
+    <div class="eval-section">
+      <h4>💬 Detailed Feedback</h4>
+      <p id="feedbackText"></p>
+    </div>
+
+    <div class="eval-section">
+      <h4>⬆️ Suggestions for Improvement</h4>
+      <ul class="suggestion-list" id="suggestionList"></ul>
+    </div>
+
+    <div class="eval-section">
+      <h4>✅ What You Did Well</h4>
+      <p id="strengthsText"></p>
+    </div>
+
+    <button class="next-btn" onclick="nextQuestion()">Next Question →</button>
+  </div>
+
+</div>
+
+<script>
+const NVIDIA_API_KEY = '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';
+
+const questions = {
+  1: [
+    { q: "Can you tell me your full name and where you're from?", hint: "Introduce yourself naturally. Speak for 1-2 minutes.", time: 120 },
+    { q: "Do you work or are you a student? What do you do?", hint: "Talk about your job or studies in detail.", time: 90 },
+    { q: "What kind of music do you enjoy listening to and why?", hint: "Give reasons and examples from your personal experience.", time: 90 },
+    { q: "How do you usually spend your weekends?", hint: "Describe your typical weekend routine and activities.", time: 90 },
+    { q: "Do you prefer living in a city or the countryside? Why?", hint: "Compare both and express a clear preference with reasons.", time: 90 }
+  ],
+  2: [
+    { q: "Describe a memorable journey you have taken.\n\nYou should say:\n• Where you went\n• How you travelled there\n• What you did there\nAnd explain why this journey was so memorable.", hint: "You have 1 minute to prepare. Speak for 1-2 minutes.", time: 150 },
+    { q: "Describe a person who has had a significant influence on your life.\n\nYou should say:\n• Who this person is\n• How you know them\n• What they have done\nAnd explain how they influenced you.", hint: "You have 1 minute to prepare. Speak for 1-2 minutes.", time: 150 },
+    { q: "Describe a book or film that made a strong impression on you.\n\nYou should say:\n• What it was about\n• When you read/watched it\n• What happened in it\nAnd explain why it made such a strong impression.", hint: "You have 1 minute to prepare. Speak for 1-2 minutes.", time: 150 }
+  ],
+  3: [
+    { q: "How do you think technology has changed the way people communicate compared to 20 years ago?", hint: "Discuss broader societal changes. Give examples and opinions.", time: 120 },
+    { q: "Some people say that the education system focuses too much on exams. Do you agree?", hint: "Present a balanced argument with your own clear viewpoint.", time: 120 },
+    { q: "What are the advantages and disadvantages of globalisation for developing countries?", hint: "Discuss economic, cultural, and social perspectives.", time: 120 },
+    { q: "Do you think social media has had more positive or negative effects on society?", hint: "Give a well-structured analytical answer with evidence.", time: 120 }
+  ]
+};
+
+let currentPart = 1;
+let currentQIndex = 0;
+let isRecording = false;
+let mediaRecorder = null;
+let audioChunks = [];
+let timerInterval = null;
+let secondsElapsed = 0;
+let transcribedText = '';
+
+function selectPart(part) {
+  currentPart = part;
+  currentQIndex = 0;
+  document.querySelectorAll('.part-btn').forEach((b,i) => b.classList.toggle('active', i+1 === part));
+  loadQuestion();
+  resetEval();
+}
+
+function loadQuestion() {
+  const qs = questions[currentPart];
+  const q = qs[currentQIndex];
+
+  document.getElementById('qLabel').textContent = `Question ${currentQIndex + 1} of ${qs.length}`;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('partHint').textContent = q.hint;
+  document.getElementById('timeLimit').textContent = `Suggested: ${Math.floor(q.time/60)}:${String(q.time%60).padStart(2,'0')}`;
+
+  buildProgress();
+  resetRecording();
+  resetEval();
+}
+
+function buildProgress() {
+  const qs = questions[currentPart];
+  const row = document.getElementById('progressRow');
+  row.innerHTML = '';
+  qs.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'progress-dot' + (i < currentQIndex ? ' done' : i === currentQIndex ? ' current' : '');
+    row.appendChild(d);
+  });
+}
+
+async function toggleRecording() {
+  if (!isRecording) {
+    await startRecording();
+  } else {
+    stopRecording();
+  }
+}
+
+async function startRecording() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+    mediaRecorder.onstop = handleRecordingStop;
+    mediaRecorder.start(100);
+
+    isRecording = true;
+    secondsElapsed = 0;
+    document.getElementById('recordBtn').classList.add('recording');
+    document.getElementById('recordIcon').textContent = '⏹️';
+    document.getElementById('recordLabel').textContent = 'Stop Recording';
+    document.getElementById('waveform').classList.remove('hidden');
+    setStatus('red', 'Recording... Speak clearly into your microphone');
+    document.getElementById('evalBtn').disabled = true;
+
+    timerInterval = setInterval(() => {
+      secondsElapsed++;
+      const m = Math.floor(secondsElapsed / 60);
+      const s = secondsElapsed % 60;
+      const timerEl = document.getElementById('timer');
+      timerEl.textContent = `${m}:${String(s).padStart(2,'0')}`;
+      const limit = questions[currentPart][currentQIndex].time;
+      timerEl.classList.toggle('warning', secondsElapsed >= limit);
+    }, 1000);
+
+  } catch(err) {
+    setStatus('', 'Microphone access denied. Please allow microphone access.');
+  }
+}
+
+function stopRecording() {
+  if (mediaRecorder && isRecording) {
+    mediaRecorder.stop();
+    mediaRecorder.stream.getTracks().forEach(t => t.stop());
+    clearInterval(timerInterval);
+    isRecording = false;
+    document.getElementById('recordBtn').classList.remove('recording');
+    document.getElementById('recordIcon').textContent = '🎙️';
+    document.getElementById('recordLabel').textContent = 'Start Speaking';
+    document.getElementById('waveform').classList.add('hidden');
+    setStatus('gold', 'Processing audio...');
+  }
+}
+
+async function handleRecordingStop() {
+  const blob = new Blob(audioChunks, { type: 'audio/webm' });
+
+  // Use Web Speech API for transcription (works in browser without backend)
+  // Also try NVIDIA Whisper if available
+  setStatus('gold', 'Transcribing your speech...');
+
+  try {
+    // Try Web Speech API recognition (browser native - most reliable)
+    const text = await transcribeWithWebSpeech();
+    if (text) {
+      transcribedText = text;
+      showTranscript(text);
+      document.getElementById('evalBtn').disabled = false;
+      setStatus('green', 'Transcription complete — click Evaluate to get your score');
+    }
+  } catch(e) {
+    // Fallback: ask user to get transcript manually
+    transcribedText = '';
+    showTranscript('[Could not auto-transcribe. Please type your response below or try again.]');
+    setStatus('', 'Auto-transcription unavailable in this browser. You can type your response.');
+    makeTranscriptEditable();
+  }
+}
+
+// Web Speech API transcription
+function transcribeWithWebSpeech() {
+  return new Promise((resolve, reject) => {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      reject(new Error('Web Speech API not supported'));
+      return;
+    }
+    // We'll do live transcription on next recording
+    // For now resolve with placeholder
+    reject(new Error('Use live recognition instead'));
+  });
+}
+
+function makeTranscriptEditable() {
+  const el = document.getElementById('transcriptText');
+  el.contentEditable = true;
+  el.style.outline = '1px solid var(--gold)';
+  el.style.minHeight = '80px';
+  el.textContent = '';
+  el.focus();
+  document.getElementById('evalBtn').disabled = false;
+  el.addEventListener('input', () => { transcribedText = el.textContent; });
+}
+
+function showTranscript(text) {
+  const el = document.getElementById('transcriptText');
+  el.style.color = 'var(--text)';
+  el.style.fontStyle = 'normal';
+  el.textContent = text;
+}
+
+async function evaluateResponse() {
+  const question = questions[currentPart][currentQIndex].q;
+  const response = transcribedText || document.getElementById('transcriptText').textContent;
+
+  if (!response || response.includes('[Could not') || response.length < 10) {
+    setStatus('', 'Please record a response or type one before evaluating.');
+    return;
+  }
+
+  setStatus('gold', 'AI Examiner is evaluating your response...');
+  document.getElementById('evalBtn').disabled = true;
+  document.getElementById('evalBtn').textContent = '⏳ Evaluating...';
+
+  const prompt = `You are a certified IELTS examiner. Evaluate this IELTS Speaking Part ${currentPart} response.
+
+QUESTION: "${question}"
+
+CANDIDATE'S RESPONSE: "${response}"
+
+Provide a detailed evaluation in the following JSON format ONLY (no extra text):
+{
+  "overall": 6.5,
+  "fluency": 7,
+  "vocabulary": 6,
+  "grammar": 6,
+  "pronunciation": 7,
+  "band_description": "Good user of English",
+  "feedback": "A detailed paragraph of specific feedback about this response...",
+  "suggestions": [
+    "Specific suggestion 1",
+    "Specific suggestion 2", 
+    "Specific suggestion 3"
+  ],
+  "strengths": "What the candidate did particularly well in this response..."
+}
+
+Scores should be on the IELTS scale: 1-9 (can use 0.5 increments for overall).
+Be honest, specific, and constructive.`;
+
+  try {
+    const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${NVIDIA_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'meta/llama-3.3-70b-instruct',
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.3,
+        max_tokens: 800
+      })
+    });
+
+    const data = await res.json();
+    const raw = data.choices?.[0]?.message?.content || '';
+
+    // Parse JSON
+    const jsonMatch = raw.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error('No JSON in response');
+    const eval_data = JSON.parse(jsonMatch[0]);
+
+    displayEvaluation(eval_data);
+    setStatus('green', 'Evaluation complete!');
+
+  } catch(err) {
+    console.error(err);
+    setStatus('', 'Evaluation failed. Check your API key or try again.');
+    document.getElementById('evalBtn').disabled = false;
+    document.getElementById('evalBtn').innerHTML = '✦ Evaluate My Response';
+  }
+}
+
+function displayEvaluation(data) {
+  // Overall score
+  document.getElementById('overallScore').textContent = data.overall;
+  document.getElementById('bandDesc').textContent = data.band_description || '';
+
+  // Color coding
+  const colorClass = data.overall >= 7 ? 'high' : data.overall >= 5.5 ? 'mid' : 'low';
+  document.getElementById('overallScore').className = 'value ' + colorClass;
+
+  // Sub scores
+  const setScore = (id, val) => {
+    const el = document.getElementById(id);
+    el.textContent = val;
+    el.className = 'score-value ' + (val >= 7 ? 'high' : val >= 5.5 ? 'mid' : 'low');
+  };
+  setScore('fluencyScore', data.fluency);
+  setScore('vocabScore', data.vocabulary);
+  setScore('grammarScore', data.grammar);
+  setScore('pronScore', data.pronunciation);
+
+  // Feedback
+  document.getElementById('feedbackText').textContent = data.feedback;
+
+  // Suggestions
+  const list = document.getElementById('suggestionList');
+  list.innerHTML = '';
+  (data.suggestions || []).forEach(s => {
+    const li = document.createElement('li');
+    li.textContent = s;
+    list.appendChild(li);
+  });
+
+  // Strengths
+  document.getElementById('strengthsText').textContent = data.strengths;
+
+  // Show card
+  const card = document.getElementById('evalCard');
+  card.classList.add('visible');
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  document.getElementById('evalBtn').innerHTML = '✦ Evaluate My Response';
+}
+
+function resetEval() {
+  document.getElementById('evalCard').classList.remove('visible');
+  document.getElementById('evalBtn').disabled = true;
+  document.getElementById('evalBtn').innerHTML = '✦ Evaluate My Response';
+  document.getElementById('transcriptText').textContent = 'Your transcribed speech will appear here...';
+  document.getElementById('transcriptText').style.color = 'var(--text-muted)';
+  document.getElementById('transcriptText').style.fontStyle = 'italic';
+  document.getElementById('transcriptText').contentEditable = false;
+  document.getElementById('transcriptText').style.outline = 'none';
+  transcribedText = '';
+  document.getElementById('timer').textContent = '0:00';
+  document.getElementById('timer').classList.remove('warning');
+}
+
+function resetRecording() {
+  if (isRecording) stopRecording();
+  clearInterval(timerInterval);
+  secondsElapsed = 0;
+  document.getElementById('timer').textContent = '0:00';
+  document.getElementById('timer').classList.remove('warning');
+  document.getElementById('waveform').classList.add('hidden');
+  setStatus('green', 'Ready — click Start Speaking when you\'re ready');
+}
+
+function skipQuestion() {
+  const qs = questions[currentPart];
+  currentQIndex = (currentQIndex + 1) % qs.length;
+  loadQuestion();
+}
+
+function nextQuestion() {
+  skipQuestion();
+}
+
+function setStatus(type, msg) {
+  const dot = document.getElementById('statusDot');
+  dot.className = 'dot' + (type ? ' ' + type : '');
+  document.getElementById('statusText').textContent = msg;
+}
+
+// Live speech recognition for better transcription
+let recognition = null;
+let liveTranscript = '';
+
+function startLiveSpeechRecognition() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) return false;
+
+  recognition = new SpeechRecognition();
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.lang = 'en-US';
+
+  recognition.onresult = (e) => {
+    let interim = '';
+    let final = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) {
+        final += e.results[i][0].transcript + ' ';
+      } else {
+        interim += e.results[i][0].transcript;
+      }
+    }
+    liveTranscript += final;
+    const display = liveTranscript + interim;
+    if (display.trim()) {
+      document.getElementById('transcriptText').textContent = display;
+      document.getElementById('transcriptText').style.color = 'var(--text)';
+      document.getElementById('transcriptText').style.fontStyle = 'normal';
+    }
+    transcribedText = liveTranscript;
+  };
+
+  recognition.onerror = () => {};
+  recognition.start();
+  return true;
+}
+
+// Override toggleRecording to use live recognition
+const originalStart = startRecording;
+async function startRecording() {
+  liveTranscript = '';
+  transcribedText = '';
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+
+    isRecording = true;
+    secondsElapsed = 0;
+    document.getElementById('recordBtn').classList.add('recording');
+    document.getElementById('recordIcon').textContent = '⏹️';
+    document.getElementById('recordLabel').textContent = 'Stop Recording';
+    document.getElementById('waveform').classList.remove('hidden');
+    setStatus('red', 'Recording... Speak clearly into your microphone');
+    document.getElementById('evalBtn').disabled = true;
+    document.getElementById('transcriptText').style.color = 'var(--text-muted)';
+    document.getElementById('transcriptText').style.fontStyle = 'italic';
+    document.getElementById('transcriptText').textContent = 'Listening...';
+
+    // Start live recognition
+    const liveOk = startLiveSpeechRecognition();
+    if (!liveOk) {
+      // Fallback to MediaRecorder
+      mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+      mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+      mediaRecorder.onstop = handleRecordingStop;
+      mediaRecorder.start(100);
+    } else {
+      // Store stream for stopping
+      mediaRecorder = { stream, stop: () => stream.getTracks().forEach(t => t.stop()), isFake: true };
+    }
+
+    timerInterval = setInterval(() => {
+      secondsElapsed++;
+      const m = Math.floor(secondsElapsed / 60);
+      const s = secondsElapsed % 60;
+      const timerEl = document.getElementById('timer');
+      timerEl.textContent = `${m}:${String(s).padStart(2,'0')}`;
+      const limit = questions[currentPart][currentQIndex].time;
+      timerEl.classList.toggle('warning', secondsElapsed >= limit);
+    }, 1000);
+
+  } catch(err) {
+    setStatus('', 'Microphone access denied. Please allow microphone access in your browser.');
+  }
+}
+
+function stopRecording() {
+  if (!isRecording) return;
+
+  if (recognition) {
+    recognition.stop();
+    recognition = null;
+  }
+
+  if (mediaRecorder) {
+    if (mediaRecorder.isFake) {
+      mediaRecorder.stop();
+    } else {
+      mediaRecorder.stop();
+      mediaRecorder.stream?.getTracks().forEach(t => t.stop());
+    }
+  }
+
+  clearInterval(timerInterval);
+  isRecording = false;
+  document.getElementById('recordBtn').classList.remove('recording');
+  document.getElementById('recordIcon').textContent = '🎙️';
+  document.getElementById('recordLabel').textContent = 'Start Speaking';
+  document.getElementById('waveform').classList.add('hidden');
+
+  if (transcribedText && transcribedText.trim().length > 5) {
+    setStatus('green', 'Transcription complete — click Evaluate to get your score');
+    document.getElementById('evalBtn').disabled = false;
+  } else if (!transcribedText || transcribedText.trim().length <= 5) {
+    setStatus('', 'Could not capture speech. Please type your response below.');
+    makeTranscriptEditable();
+  }
+}
+
+// Init
+loadQuestion();
+</script>
+</body>
+</html>
